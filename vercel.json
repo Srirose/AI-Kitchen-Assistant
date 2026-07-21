@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "diet-app-backend/node-main-service/server.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "diet-app-frontend",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "diet-app-backend/node-main-service/server.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "diet-app-frontend/dist/$1"
+    }
+  ],
+  "env": {
+    "MONGO_URI": "@mongo_uri",
+    "JWT_SECRET": "@jwt_secret",
+    "GOOGLE_API_KEY": "@google_api_key"
+  }
+}
